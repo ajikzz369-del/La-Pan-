@@ -1,0 +1,975 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pané · Italian Pizza & Kombucha KL</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --charcoal: #1C1C1C;
+            --cream: #F5F1E8;
+            --gold: #C8A14A;
+            --olive: #556B2F;
+            --charcoal-light: #2A2A2A;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--charcoal);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, .logo, .nav-links a {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(28,28,28,0.95), transparent);
+            transition: background 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background: var(--charcoal);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            font-size: 32px;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: var(--cream);
+            font-size: 14px;
+            display: block;
+            letter-spacing: 3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1579751626657-72bc17010498?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(28,28,28,0.8) 0%, rgba(28,28,28,0.5) 100%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            animation: fadeInUp 1.5s ease;
+        }
+        
+        .hero-content h1 {
+            font-size: 72px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content .sub-brand {
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 0 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-3px);
+        }
+        
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            border-color: #25D366;
+        }
+        
+        .btn-wa:hover {
+            background: transparent;
+            color: #25D366;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .section-subtitle {
+            color: var(--gold);
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--charcoal-light);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+        
+        /* Menu Filters */
+        .menu-filters {
+            margin: 40px 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--cream);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+        
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .menu-card {
+            background: var(--charcoal-light);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(200,161,74,0.2);
+            position: relative;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(200,161,74,0.15);
+        }
+        
+        .menu-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .menu-card:hover .menu-image img {
+            transform: scale(1.1);
+        }
+        
+        .menu-category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .menu-info {
+            padding: 20px;
+        }
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .menu-title {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .menu-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+        
+        .order-wa-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .order-wa-btn:hover {
+            background: #128C7E;
+        }
+        
+        /* Hours Section */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .hours-card {
+            background: var(--charcoal-light);
+            padding: 25px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(200,161,74,0.2);
+            transition: all 0.3s;
+        }
+        
+        .hours-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .hours-card h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .hours-card p {
+            color: var(--cream);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .closed {
+            color: #ff6b6b !important;
+            font-weight: 600;
+        }
+        
+        /* Location Section */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+        
+        .location-info {
+            padding: 40px;
+            background: var(--charcoal-light);
+            border-radius: 15px;
+        }
+        
+        .info-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .info-item i {
+            font-size: 24px;
+            color: var(--gold);
+            width: 40px;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /* Contact Bar */
+        .contact-bar {
+            background: var(--gold);
+            padding: 20px 0;
+            color: var(--charcoal);
+        }
+        
+        .contact-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .contact-item i {
+            font-size: 20px;
+        }
+        
+        .contact-item a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Pop-up */
+        .popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            max-width: 350px;
+            background: var(--gold);
+            color: var(--charcoal);
+            padding: 25px;
+            border-radius: 15px;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.5s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .popup.show {
+            display: block;
+        }
+        
+        .popup h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .popup p {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .popup-wa-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--charcoal);
+            color: var(--gold);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .popup-wa-btn:hover {
+            background: var(--charcoal-light);
+        }
+        
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .popup-close:hover {
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(200,161,74,0.2);
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .footer-logo span {
+            font-size: 14px;
+            color: var(--cream);
+            display: block;
+            letter-spacing: 2px;
+        }
+        
+        .social-links {
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            color: var(--cream);
+            font-size: 24px;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-text {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .about-grid, .location-grid, .hours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .contact-bar .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">LA PANÉ<span>ITALIAN PIZZA & KOMBUCHA</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#hours">Hours</a>
+            <a href="#location">Location</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-content">
+            <h1>LA PANÉ</h1>
+            <div class="sub-brand">Artisanal Pizza · Craft Kombucha</div>
+            <p>Authentic Italian pizza & handcrafted kombucha in the heart of Taman Melawati, Kuala Lumpur.</p>
+            <div>
+                <a href="https://wa.me/60108727851" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+                <a href="#menu" class="btn btn-secondary"><i class="fas fa-utensils"></i> View Menu</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section - UPDATED WITH NEW IMAGE -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://i.ibb.co.com/0jpxFGgp/IMG-20260228-182029-279.jpg" alt="La Pané Restaurant Interior">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">La Pané</h2>
+                    <p>Welcome to La Pané - an authentic Italian culinary destination in Taman Melawati, Kuala Lumpur. We present traditional Italian pizza with a modern touch, paired with our refreshing craft kombucha.</p>
+                    <p>Every pizza is made with quality ingredients, perfectly fermented dough, and baked to achieve the ideal texture. Our kombucha is crafted with love using hand-picked natural ingredients.</p>
+                    
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> 8a, Jalan H 3, Taman Melawati, 53100 Kuala Lumpur</p>
+                        <p><i class="fab fa-whatsapp" style="color: #25D366; margin-right: 10px;"></i> <a href="https://wa.me/60108727851" style="color: var(--cream); text-decoration: none;">+60 10-872 7851</a></p>
+                        <p><i class="far fa-envelope" style="color: var(--gold); margin-right: 10px;"></i> lajufoods@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Bar -->
+    <div class="contact-bar">
+        <div class="container">
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <a href="https://wa.me/60108727851" target="_blank">+60 10-872 7851</a>
+            </div>
+            <div class="contact-item">
+                <i class="far fa-envelope"></i>
+                <a href="mailto:lajufoods@gmail.com">lajufoods@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Taman Melawati, KL</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Authentic Pizza & Craft Kombucha</p>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pizza">Pizza</button>
+                <button class="filter-btn" data-filter="kombucha">Kombucha</button>
+                <button class="filter-btn" data-filter="minuman">Other Drinks</button>
+            </div>
+            
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu akan di-generate oleh JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="https://wa.me/60108727851" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hours Section -->
+    <section id="hours" style="background: var(--charcoal-light);">
+        <div class="container">
+            <h2 class="section-title">Opening Hours</h2>
+            
+            <div class="hours-grid">
+                <div class="hours-card">
+                    <h4>Monday</h4>
+                    <p class="closed"><i class="fas fa-times-circle"></i> Closed</p>
+                </div>
+                
+                <div class="hours-card">
+                    <h4>Tuesday</h4>
+                    <p>00.00 - 02.00<br>16.00 - 23.59</p>
+                </div>
+                
+                <div class="hours-card">
+                    <h4>Wednesday</h4>
+                    <p>00.00 - 02.00<br>16.00 - 23.59</p>
+                </div>
+                
+                <div class="hours-card">
+                    <h4>Thursday</h4>
+                    <p>00.00 - 02.00<br>16.00 - 23.59</p>
+                </div>
+                
+                <div class="hours-card">
+                    <h4>Friday</h4>
+                    <p>00.00 - 02.00<br>16.00 - 23.59</p>
+                </div>
+                
+                <div class="hours-card">
+                    <h4>Saturday</h4>
+                    <p>00.00 - 02.00<br>16.00 - 23.59</p>
+                </div>
+                
+                <div class="hours-card">
+                    <h4>Sunday</h4>
+                    <p>00.00 - 02.00<br>16.00 - 23.59</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 40px; color: var(--gold);">
+                <i class="fas fa-clock"></i> *Closed every Monday
+            </p>
+        </div>
+    </section>
+    
+    <!-- Location Section -->
+    <section id="location">
+        <div class="container">
+            <h2 class="section-title">Our Location</h2>
+            
+            <div class="location-grid">
+                <div class="location-info">
+                    <h3 style="color: var(--gold); margin-bottom: 30px;">Visit La Pané</h3>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            8a, Jalan H 3, Taman Melawati,<br>
+                            53100 Kuala Lumpur, Selangor, Malaysia
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp Order:</strong><br>
+                            <a href="https://wa.me/60108727851" style="color: var(--cream);">+60 10-872 7851</a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="far fa-envelope"></i>
+                        <div>
+                            <strong>Email:</strong><br>
+                            <a href="mailto:lajufoods@gmail.com" style="color: var(--cream);">lajufoods@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="https://wa.me/60108727851" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Order WhatsApp</a>
+                        <a href="https://maps.google.com/?q=8a+Jalan+H+3+Taman+Melawati+Kuala+Lumpur" class="btn btn-secondary" target="_blank"><i class="fas fa-directions"></i> Google Maps</a>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.7749186301825!2d101.74519031475707!3d3.210317597648749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc384e4b7e7b3d%3A0x2e5e5e5e5e5e5e5e!2sTaman%20Melawati!5e0!3m2!1sen!2smy!4v1620000000000!5m2!1sen!2smy" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">LA PANÉ<span>ITALIAN PIZZA & KOMBUCHA</span></div>
+            <p style="margin-bottom: 20px;">8a, Jalan H 3, Taman Melawati, 53100 Kuala Lumpur</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="https://wa.me/60108727851"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <p class="footer-text">© 2026 La Pané. All rights reserved. | Order directly via WhatsApp - No platform fees</p>
+        </div>
+    </footer>
+    
+    <!-- Pop-up WhatsApp -->
+    <div class="popup" id="waPopup">
+        <span class="popup-close" onclick="closePopup()">&times;</span>
+        <h4><i class="fab fa-whatsapp"></i> Order via WhatsApp</h4>
+        <p>Want to order? Chat us on WhatsApp for quick response!</p>
+        <a href="https://wa.me/60108727851" class="popup-wa-btn" target="_blank"><i class="fab fa-whatsapp"></i> Chat Now</a>
+    </div>
+    
+    <script>
+        // Data Menu
+        const menuItems = [
+            // KOMBUCHA
+            { name: "Kombucha: Chrysanthemum", price: "RM 15.00", category: "kombucha", image: "https://i.ibb.co.com/ksMxwM38/Screenshot-20260228-151606.jpg" },
+            { name: "Dragon Fruit Delish Kombucha", price: "RM 15.00", category: "kombucha", image: "https://i.ibb.co.com/0j34hw9v/Screenshot-20260228-151601.jpg" },
+            { name: "Kombucha: Refreshing Roselle", price: "RM 15.00", category: "kombucha", image: "https://i.ibb.co.com/QFRN58DR/Screenshot-20260228-151228.jpg" },
+            
+            // MINUMAN LAIN
+            { name: "Belvoir: Sparkling Elderflower", price: "RM 14.00", category: "minuman", image: "https://i.ibb.co.com/8LYVZ5qd/Screenshot-20260228-151300.jpg" },
+            { name: "Dark Choco", price: "RM 12.00", category: "minuman", image: "https://i.ibb.co.com/h1cftKJ8/Screenshot-20260228-151253.jpg" },
+            { name: "Illy White Coffee", price: "RM 12.00", category: "minuman", image: "https://i.ibb.co.com/q3QL1vnt/Screenshot-20260228-151246.jpg" },
+            { name: "Fresh Lemonade", price: "RM 14.00", category: "minuman", image: "https://i.ibb.co.com/0yzX3krt/Screenshot-20260228-151240.jpg" },
+            { name: "Belvoir: Apple Juice Pink Lady", price: "RM 14.00", category: "minuman", image: "https://i.ibb.co.com/1GcQT3Tn/Screenshot-20260228-151235.jpg" },
+            { name: "Lemonade Roselle", price: "RM 14.00", category: "minuman", image: "https://i.ibb.co.com/9HLtQ23g/Screenshot-20260228-151209.jpg" },
+            
+            // PIZZA
+            { name: "Chicken Pepperoni", price: "RM 36.00", category: "pizza", image: "https://i.ibb.co.com/YTKfbnMf/Screenshot-20260228-151158.jpg" },
+            { name: "Sunshine", price: "RM 35.00", category: "pizza", image: "https://i.ibb.co.com/tT2NS9w9/Screenshot-20260228-151147.jpg" },
+            { name: "Lapan", price: "RM 46.00", category: "pizza", image: "https://i.ibb.co.com/xpNymyJ/Screenshot-20260228-151136.jpg" },
+            { name: "Beef Pepperoni", price: "RM 36.00", category: "pizza", image: "https://i.ibb.co.com/RpDMPYrm/Screenshot-20260228-151049.jpg" },
+            { name: "Black Angus", price: "RM 50.00", category: "pizza", image: "https://i.ibb.co.com/CK4xxcDM/Screenshot-20260228-151101.jpg" },
+            { name: "Anchovy", price: "RM 39.00", category: "pizza", image: "https://i.ibb.co.com/Ldxqxwbq/Screenshot-20260228-151110.jpg" },
+            { name: "Prawn Pizza", price: "RM 49.00", category: "pizza", image: "https://i.ibb.co.com/0RN7L7wk/Screenshot-20260228-151117.jpg" },
+            { name: "Truffle", price: "RM 50.00", category: "pizza", image: "https://i.ibb.co.com/bMxQwp2v/Screenshot-20260228-151124.jpg" },
+            { name: "Margherita", price: "RM 32.00", category: "pizza", image: "https://i.ibb.co.com/j9KqmkZS/IMG-20260228-151456-760.jpg" }
+        ];
+        
+        // Render Menu
+        function renderMenu(filter = "all") {
+            const menuGrid = document.getElementById('menu-grid');
+            menuGrid.innerHTML = '';
+            
+            const filteredItems = filter === "all" ? menuItems : menuItems.filter(item => item.category === filter);
+            
+            filteredItems.forEach(item => {
+                const categoryDisplay = {
+                    'pizza': '🍕 Pizza',
+                    'kombucha': '🧪 Kombucha',
+                    'minuman': '🥤 Drinks'
+                }[item.category] || item.category;
+                
+                const menuCard = `
+                    <div class="menu-card" data-category="${item.category}">
+                        <div class="menu-image">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300x200?text=La+Pané'">
+                            <div class="menu-category-badge">${categoryDisplay}</div>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-header">
+                                <h3 class="menu-title">${item.name}</h3>
+                                <span class="menu-price">${item.price}</span>
+                            </div>
+                            <a href="https://wa.me/60108727851?text=I%20would%20like%20to%20order%20${encodeURIComponent(item.name)}%20${encodeURIComponent(item.price)}" class="order-wa-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Order
+                            </a>
+                        </div>
+                    </div>
+                `;
+                menuGrid.innerHTML += menuCard;
+            });
+        }
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderMenu(this.dataset.filter);
+            });
+        });
+        
+        // Initial render
+        renderMenu('all');
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Pop-up
+        setTimeout(() => {
+            document.getElementById('waPopup').classList.add('show');
+        }, 4000);
+        
+        function closePopup() {
+            document.getElementById('waPopup').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
